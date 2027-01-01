@@ -1,0 +1,5 @@
+# Build intermediates
+Railgun/Source/obj/
+Railgun/SourceCE/obj/
+Railgun/Source/bin/
+Railgun/SourceCE/bin/

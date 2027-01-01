@@ -47,6 +47,24 @@
     <weaponClasses>
       <li>RangedHeavy</li>
     </weaponClasses>
+    <!-- Replace CompEquippable with CompEquippableAbility so the gun grants the laser rain ability.
+         Comps are copied from BaseHumanMakeableGun and its parents. -->
+    <comps Inherit="False">
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>Railgun_LaserRain</abilityDef>
+      </li>
+      <li Class="CompProperties_Forbiddable" />
+      <li Class="CompProperties_Styleable" />
+      <li Class="CompProperties_Biocodable" />
+      <li>
+        <compClass>CompQuality</compClass>
+      </li>
+      <li Class="CompProperties_Art">
+        <nameMaker>NamerArtWeaponGun</nameMaker>
+        <descriptionMaker>ArtDescription_WeaponGun</descriptionMaker>
+        <minQualityForArtistic>Excellent</minQualityForArtistic>
+      </li>
+    </comps>
     <verbs>
       <li>
         <verbClass>Verb_Shoot</verbClass>

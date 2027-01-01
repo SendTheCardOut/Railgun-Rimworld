@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Railgun ability: rain down lasers from above on a target point. -->
+  <AbilityDef>
+    <defName>Railgun_LaserRain</defName>
+    <label>laser rain</label>
+    <description>Call down a rain of railgun lasers from the sky on a target point. Each laser strikes the ground and explodes.</description>
+    <iconPath>UI/Abilities/RailgunLaserRain</iconPath>
+    <cooldownTicksRange>3600</cooldownTicksRange>
+    <aiCanUse>false</aiCanUse>
+    <showOnCharacterCard>false</showOnCharacterCard>
+    <writeCombatLog>true</writeCombatLog>
+    <verbProperties>
+      <verbClass>Verb_CastAbility</verbClass>
+      <range>36</range>
+      <requireLineOfSight>false</requireLineOfSight>
+      <warmupTime>1.2</warmupTime>
+      <soundCast>ChargeLance_Fire</soundCast>
+      <targetParams>
+        <canTargetPawns>false</canTargetPawns>
+        <canTargetBuildings>false</canTargetBuildings>
+        <canTargetLocations>true</canTargetLocations>
+      </targetParams>
+    </verbProperties>
+    <comps>
+      <li Class="RailgunMod.CompProperties_AbilityRailgunRain">
+        <radius>7</radius>
+        <strikes>12</strikes>
+        <durationTicks>420</durationTicks>
+        <damage>30</damage>
+        <explosionRadius>1.1</explosionRadius>
+        <armorPenetration>1.5</armorPenetration>
+        <chanceToStartFire>0.2</chanceToStartFire>
+      </li>
+    </comps>
+  </AbilityDef>
+
+  <!-- Invisible controller that ticks and sends the beams down. -->
+  <ThingDef ParentName="EtherealThingBase">
+    <defName>Railgun_LaserRain</defName>
+    <label>railgun laser rain</label>
+    <thingClass>RailgunMod.Thing_RailgunLaserRain</thingClass>
+    <tickerType>Normal</tickerType>
+  </ThingDef>
+
+  <!-- One laser beam from the sky. Vanilla orbital strike draws the beam. -->
+  <ThingDef ParentName="OrbitalStrikeBase">
+    <defName>Railgun_LaserRainBolt</defName>
+    <label>railgun laser</label>
+    <comps>
+      <li Class="CompProperties_OrbitalBeam">
+        <width>0.5</width>
+        <color>(170, 245, 255, 255)</color>
+      </li>
+    </comps>
+  </ThingDef>
+
+</Defs>
