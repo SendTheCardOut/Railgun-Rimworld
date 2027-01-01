@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Make the railgun a Combat Extended weapon with ammo. -->
+  <Operation Class="CombatExtended.PatchOperationMakeGunCECompatible">
+    <defName>Railgun_Weapon</defName>
+    <statBases>
+      <SightsEfficiency>1.0</SightsEfficiency>
+      <ShotSpread>0.05</ShotSpread>
+      <SwayFactor>1.6</SwayFactor>
+      <Bulk>10</Bulk>
+      <Mass>10</Mass>
+      <RangedWeapon_Cooldown>2.6</RangedWeapon_Cooldown>
+    </statBases>
+    <Properties>
+      <recoilAmount>2.5</recoilAmount>
+      <verbClass>CombatExtended.Verb_ShootCE</verbClass>
+      <hasStandardCommand>true</hasStandardCommand>
+      <defaultProjectile>Bullet_RailgunSlug</defaultProjectile>
+      <warmupTime>1.6</warmupTime>
+      <range>36</range>
+      <soundCast>ChargeLance_Fire</soundCast>
+      <soundCastTail>GunTail_Heavy</soundCastTail>
+      <muzzleFlashScale>12</muzzleFlashScale>
+    </Properties>
+    <AmmoUser>
+      <magazineSize>1</magazineSize>
+      <reloadTime>2.6</reloadTime>
+      <ammoSet>AmmoSet_RailgunSlug</ammoSet>
+    </AmmoUser>
+    <FireModes>
+      <aiUseBurstMode>FALSE</aiUseBurstMode>
+      <aiAimMode>AimedShot</aiAimMode>
+    </FireModes>
+  </Operation>
+
+</Patch>
